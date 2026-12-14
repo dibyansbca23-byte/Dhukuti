@@ -1,0 +1,379 @@
+:root {
+  /* Typography */
+  --dhk-font-sans: 'Inter', 'Noto Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* Accent: Deep Teal (savings & trust) */
+  --dhk-accent: #0f766e;
+  --dhk-accent-hover: #0d5e58;
+  --dhk-accent-soft: #ccfbf1;
+  --dhk-accent-soft-text: #115e59;
+
+  /* Neutral Surfaces */
+  --dhk-bg: #f4f6f8;
+  --dhk-surface: #ffffff;
+  --dhk-surface-muted: #f8fafc;
+  --dhk-border: #e2e8f0;
+  --dhk-text: #0f172a;
+  --dhk-text-muted: #475569;
+  --dhk-text-subtle: #64748b;
+
+  /* Semantic Status Colours */
+  --dhk-success: #15803d;
+  --dhk-success-bg: #dcfce7;
+  --dhk-warning: #b45309;
+  --dhk-warning-bg: #fef3c7;
+  --dhk-danger: #b91c1c;
+  --dhk-danger-bg: #fee2e2;
+  --dhk-inactive: #475569;
+  --dhk-inactive-bg: #e2e8f0;
+
+  /* Radii & Shadows */
+  --dhk-radius-sm: 8px;
+  --dhk-radius-md: 12px;
+  --dhk-radius-lg: 16px;
+  --dhk-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --dhk-shadow-md: 0 4px 16px rgba(15, 23, 42, 0.06);
+  --dhk-shadow-lg: 0 12px 32px rgba(15, 23, 42, 0.08);
+
+  /* Spacing & Layout */
+  --dhk-space-xs: 0.25rem;
+  --dhk-space-sm: 0.5rem;
+  --dhk-space-md: 1rem;
+  --dhk-space-lg: 1.5rem;
+  --dhk-space-xl: 2rem;
+  --dhk-sidebar-width: 248px;
+  --dhk-sidebar-collapsed: 76px;
+  --dhk-topbar-height: 64px;
+
+  /* Bootstrap overrides */
+  --bs-primary: #0f766e;
+  --bs-primary-rgb: 15, 118, 110;
+  --bs-body-font-family: var(--dhk-font-sans);
+  --bs-body-bg: var(--dhk-bg);
+  --bs-body-color: var(--dhk-text);
+  --bs-border-color: var(--dhk-border);
+}
+
+[data-theme='dark'] {
+  --dhk-accent: #14b8a6;
+  --dhk-accent-hover: #2dd4bf;
+  --dhk-accent-soft: rgba(20, 184, 166, 0.16);
+  --dhk-accent-soft-text: #5eead4;
+
+  --dhk-bg: #0b1116;
+  --dhk-surface: #131c24;
+  --dhk-surface-muted: #18232d;
+  --dhk-border: #253341;
+  --dhk-text: #f1f5f9;
+  --dhk-text-muted: #cbd5e1;
+  --dhk-text-subtle: #94a3b8;
+
+  --dhk-success: #4ade80;
+  --dhk-success-bg: rgba(34, 197, 94, 0.16);
+  --dhk-warning: #fbbf24;
+  --dhk-warning-bg: rgba(245, 158, 11, 0.16);
+  --dhk-danger: #f87171;
+  --dhk-danger-bg: rgba(239, 68, 68, 0.16);
+  --dhk-inactive: #94a3b8;
+  --dhk-inactive-bg: rgba(148, 163, 184, 0.16);
+
+  --dhk-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --dhk-shadow-md: 0 4px 16px rgba(0, 0, 0, 0.32);
+  --dhk-shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.45);
+
+  --bs-primary: #14b8a6;
+  --bs-primary-rgb: 20, 184, 166;
+  --bs-body-bg: var(--dhk-bg);
+  --bs-body-color: var(--dhk-text);
+  --bs-border-color: var(--dhk-border);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--dhk-font-sans);
+  background-color: var(--dhk-bg);
+  color: var(--dhk-text);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* Visible accessible focus rings */
+:focus-visible {
+  outline: 3px solid var(--dhk-accent);
+  outline-offset: 2px;
+}
+
+/* Fintech Card Styling */
+.dhk-card {
+  background-color: var(--dhk-surface);
+  border: 1px solid var(--dhk-border);
+  border-radius: var(--dhk-radius-lg);
+  box-shadow: var(--dhk-shadow-sm);
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.dhk-card:hover {
+  box-shadow: var(--dhk-shadow-md);
+}
+
+.dhk-btn-primary {
+  background-color: var(--dhk-accent);
+  border-color: var(--dhk-accent);
+  color: #ffffff;
+  border-radius: var(--dhk-radius-md);
+  font-weight: 600;
+}
+
+.dhk-btn-primary:hover,
+.dhk-btn-primary:focus {
+  background-color: var(--dhk-accent-hover);
+  border-color: var(--dhk-accent-hover);
+  color: #ffffff;
+}
+
+[data-theme='dark'] .dhk-btn-primary {
+  color: #062825;
+}
+
+/* Status Pills */
+.dhk-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.dhk-badge-success {
+  background-color: var(--dhk-success-bg);
+  color: var(--dhk-success);
+}
+
+.dhk-badge-warning {
+  background-color: var(--dhk-warning-bg);
+  color: var(--dhk-warning);
+}
+
+.dhk-badge-danger {
+  background-color: var(--dhk-danger-bg);
+  color: var(--dhk-danger);
+}
+
+.dhk-badge-inactive {
+  background-color: var(--dhk-inactive-bg);
+  color: var(--dhk-inactive);
+}
+
+.dhk-badge-accent {
+  background-color: var(--dhk-accent-soft);
+  color: var(--dhk-accent-soft-text);
+}
+
+/* Money alignment & tabular numerals */
+.dhk-money {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Dark mode form & table adjustments */
+[data-theme='dark'] .form-control,
+[data-theme='dark'] .form-select {
+  background-color: var(--dhk-surface-muted);
+  color: var(--dhk-text);
+  border-color: var(--dhk-border);
+}
+
+[data-theme='dark'] .form-control::placeholder {
+  color: var(--dhk-text-subtle);
+}
+
+[data-theme='dark'] .table {
+  --bs-table-bg: transparent;
+  --bs-table-color: var(--dhk-text);
+  --bs-table-border-color: var(--dhk-border);
+  --bs-table-hover-bg: rgba(255, 255, 255, 0.03);
+}
+
+[data-theme='dark'] .modal-content {
+  background-color: var(--dhk-surface);
+  color: var(--dhk-text);
+  border-color: var(--dhk-border);
+}
+
+/* App Shell Layout */
+.dhk-shell {
+  display: flex;
+  min-height: 100vh;
+  background-color: var(--dhk-bg);
+}
+
+.dhk-sidebar {
+  width: var(--dhk-sidebar-width);
+  background-color: var(--dhk-surface);
+  border-right: 1px solid var(--dhk-border);
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  transition: width 0.2s ease;
+  z-index: 1020;
+  flex-shrink: 0;
+}
+
+.dhk-sidebar.collapsed {
+  width: var(--dhk-sidebar-collapsed);
+}
+
+.dhk-main-wrap {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.dhk-topbar {
+  height: var(--dhk-topbar-height);
+  background-color: var(--dhk-surface);
+  border-bottom: 1px solid var(--dhk-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1.25rem;
+  position: sticky;
+  top: 0;
+  z-index: 1010;
+}
+
+.dhk-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.65rem 0.9rem;
+  border-radius: var(--dhk-radius-md);
+  color: var(--dhk-text-muted);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.9375rem;
+  transition: background-color 0.15s ease, color 0.15s ease;
+  white-space: nowrap;
+}
+
+.dhk-nav-link:hover {
+  background-color: var(--dhk-surface-muted);
+  color: var(--dhk-text);
+}
+
+.dhk-nav-link.active {
+  background-color: var(--dhk-accent-soft);
+  color: var(--dhk-accent-soft-text);
+  font-weight: 600;
+}
+
+.dhk-mobile-bottom-nav {
+  display: none;
+}
+
+@media (max-width: 767.98px) {
+  .dhk-sidebar {
+    display: none;
+  }
+
+  .dhk-main-wrap {
+    padding-bottom: 72px;
+  }
+
+  .dhk-mobile-bottom-nav {
+    display: flex;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 64px;
+    background-color: var(--dhk-surface);
+    border-top: 1px solid var(--dhk-border);
+    z-index: 1030;
+    align-items: center;
+    justify-content: space-around;
+    padding: 0 0.25rem;
+    box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.08);
+  }
+
+  .dhk-mobile-nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    text-decoration: none;
+    color: var(--dhk-text-subtle);
+    font-size: 0.7rem;
+    font-weight: 500;
+    padding: 0.35rem 0.5rem;
+    border-radius: var(--dhk-radius-sm);
+    min-width: 56px;
+  }
+
+  .dhk-mobile-nav-item.active {
+    color: var(--dhk-accent);
+    font-weight: 700;
+  }
+}
+
+/* Skeleton Loader */
+.dhk-skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--dhk-surface-muted) 25%,
+    var(--dhk-border) 50%,
+    var(--dhk-surface-muted) 75%
+  );
+  background-size: 200% 100%;
+  animation: dhk-shimmer 1.4s infinite;
+  border-radius: var(--dhk-radius-sm);
+}
+
+@keyframes dhk-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* Print Styles */
+@media print {
+  .dhk-sidebar,
+  .dhk-topbar,
+  .dhk-mobile-bottom-nav,
+  .dhk-footer,
+  .no-print {
+    display: none !important;
+  }
+
+  body,
+  .dhk-shell,
+  .dhk-main-wrap {
+    background: #ffffff !important;
+    color: #000000 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .dhk-print-sheet {
+    border: 1px solid #cbd5e1 !important;
+    box-shadow: none !important;
+  }
+}
