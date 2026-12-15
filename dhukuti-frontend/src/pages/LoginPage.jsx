@@ -70,9 +70,9 @@ export default function LoginPage() {
                 </div>
                 <span className="fw-bold fs-5">Dhukuti</span>
               </div>
-              <span className="badge rounded-pill bg-light text-dark px-3 py-2 fw-semibold">
+              {/* <span className="badge rounded-pill bg-light text-dark px-3 py-2 fw-semibold">
                 BCA Project II · Mid-Term
-              </span>
+              </span> */}
             </div>
 
             <div className="my-5" style={{ maxWidth: 460 }}>
@@ -96,7 +96,7 @@ export default function LoginPage() {
             </div>
 
             <div className="small opacity-75 d-flex justify-content-between">
-              <span>Dhukuti Savings &amp; Credit Cooperative Ltd.</span>
+
               <span>Demo data mode</span>
             </div>
           </div>
